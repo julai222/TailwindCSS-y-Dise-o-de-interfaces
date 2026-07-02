@@ -2,79 +2,125 @@
 <html>
 <head>
     <title>Gestión de Equipos</title>
+
+    @vite(['resources/css/app.css','resources/js/app.js'])
+
 </head>
-<body>
+<body class="bg-gray-100">
 
-<h1>Listado de Equipos</h1>
+<div class="max-w-7xl mx-auto p-6">
 
-@forelse($equipos as $equipo)
+    <h1 class="text-3xl font-bold text-center mb-8">
+        Listado de Equipos
+    </h1>
 
-    <p>
-        <strong>Nombre:</strong> {{ $equipo->nombre }}
-    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-    <p>
-        <strong>Número de Serie:</strong>
-        {{ $equipo->numero_serie }}
-    </p>
+        @forelse($equipos as $equipo)
 
-    <p>
-        <strong>Descripción:</strong>
-        {{ $equipo->descripcion }}
-    </p>
+        <div class="bg-white rounded-xl shadow-md border border-gray-100 transition hover:shadow-lg overflow-hidden">
 
-    @if($equipo->imagen_ruta)
+            @if($equipo->imagen_ruta)
 
-        <img
-            src="{{ asset($equipo->imagen_ruta) }}"
-            width="200">
+                <img
+                    src="{{ asset($equipo->imagen_ruta) }}"
+                    class="w-full h-48 object-cover">
 
-    @endif
+            @endif
 
-    <hr>
+            <div class="p-4">
 
-@empty
+                <h2 class="text-lg font-bold text-gray-800">
+                    {{ $equipo->nombre }}
+                </h2>
 
-    <p>No hay equipos registrados.</p>
+                <p class="text-gray-500 mt-2">
+                    <strong>Número de Serie:</strong>
+                    {{ $equipo->numero_serie }}
+                </p>
 
-@endforelse
+                <p class="mt-2 text-gray-700">
+                    {{ $equipo->descripcion }}
+                </p>
 
-<h2>Agregar Equipo</h2>
+            </div>
 
-<form action="{{ route('equipos.store') }}"
-      method="POST"
-      enctype="multipart/form-data">
+        </div>
 
-    @csrf
+        @empty
 
-    <label>Nombre</label>
-    <input type="text" name="nombre">
+        <p>No hay equipos registrados.</p>
 
-    <br><br>
+        @endforelse
 
-    <label>Número de Serie</label>
-    <input type="text" name="numero_serie">
+    </div>
 
-    <br><br>
+    <h2 class="text-2xl font-bold mt-10 mb-6">
+        Agregar Equipo
+    </h2>
 
-    <label>Descripción</label>
-    <textarea name="descripcion"></textarea>
+    <form action="{{ route('equipos.store') }}"
+          method="POST"
+          enctype="multipart/form-data"
+          class="bg-white p-6 rounded-xl shadow-md">
 
-    <br><br>
+        @csrf
 
-    <label>Imagen</label>
-    <input
-        type="file"
-        name="imagen"
-        accept=".jpg,.jpeg,.png">
+        <label class="font-semibold">
+            Nombre
+        </label>
 
-    <br><br>
+        <input
+            type="text"
+            name="nombre"
+            class="w-full rounded-md border-gray-300 shadow-sm border p-2 focus:border-blue-500 focus:ring focus:ring-blue-200">
 
-    <button type="submit">
-        Guardar
-    </button>
+        <br><br>
 
-</form>
+        <label class="font-semibold">
+            Número de Serie
+        </label>
+
+        <input
+            type="text"
+            name="numero_serie"
+            class="w-full rounded-md border-gray-300 shadow-sm border p-2 focus:border-blue-500 focus:ring focus:ring-blue-200">
+
+        <br><br>
+
+        <label class="font-semibold">
+            Descripción
+        </label>
+
+        <textarea
+            name="descripcion"
+            class="w-full rounded-md border-gray-300 shadow-sm border p-2 focus:border-blue-500 focus:ring focus:ring-blue-200"></textarea>
+
+        <br><br>
+
+        <label class="font-semibold">
+            Imagen
+        </label>
+
+        <input
+            type="file"
+            name="imagen"
+            accept=".jpg,.jpeg,.png"
+            class="w-full rounded-md border-gray-300 shadow-sm border p-2">
+
+        <br><br>
+
+        <button
+            type="submit"
+            class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-md transition">
+
+            Guardar
+
+        </button>
+
+    </form>
+
+</div>
 
 </body>
 </html>
